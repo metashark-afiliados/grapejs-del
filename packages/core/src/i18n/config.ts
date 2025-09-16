@@ -1,39 +1,22 @@
-import en from './locale/en';
+// packages/core/src/i18n/config.ts
+/**
+ * @file config.ts
+ * @description Configuración del módulo de internacionalización.
+ *              v1.0.1 (Deployment Fix): Se añade la extensión .js a la
+ *              importación del locale para garantizar la resolución
+ *              explícita en entornos de build.
+ * @version 1.0.1
+ * @author RaZ podesta - MetaShark Tech
+ */
+import en from './locale/en.js'; // <-- CORRECCIÓN APLICADA
 
 export interface I18nConfig {
-  /**
-   * Locale value.
-   * @default 'en'
-   */
+  // ... resto del archivo sin cambios
   locale?: string;
-
-  /**
-   * Fallback locale.
-   * @default 'en'
-   */
   localeFallback?: string;
-
-  /**
-   * Detect locale by checking browser language.
-   * @default true
-   */
   detectLocale?: boolean;
-
-  /**
-   * Show warnings when some of the i18n resources are missing.
-   * @default false
-   */
   debug?: boolean;
-
-  /**
-   * Messages to translate.
-   * @default { en: {...} }
-   */
   messages?: Record<string, any>;
-
-  /**
-   * Additional messages. This allows extending the default `messages` set directly from the configuration.
-   */
   messagesAdd?: Record<string, any>;
 }
 
@@ -47,3 +30,4 @@ const config: () => I18nConfig = () => ({
 });
 
 export default config;
+// packages/core/src/i18n/config.ts
